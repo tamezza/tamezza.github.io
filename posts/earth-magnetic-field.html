@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drawing the Earth's magnetic field in the browser | Thiziri Amezza</title>
+  <meta name="description" content="How the 3D Earth on the home page is drawn from the dipole field-line equation.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="post">
+
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- ========== NAVIGATION (the same block is repeated on every page) ========== -->
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="site-header__name" href="../index.html">Thiziri Amezza</a>
+      <nav aria-label="Main">
+        <a href="../posts.html" data-section="posts">Posts</a>
+        <a href="../publications.html" data-section="publications">Publications</a>
+        <a href="../books.html" data-section="books">Books</a>
+        <a href="../projects.html" data-section="projects">Projects</a>
+        <a href="../tags.html">Tags</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="page">
+    <article class="wrap post">
+      <p class="post__meta"><time datetime="2026-12-11">11 December 2026</time></p>
+      <h1>Drawing the Earth's magnetic field in the browser</h1>
+
+      <p>
+        The globe on the home page of this site is not a video. It is drawn
+        live by a few dozen lines of JavaScript, and the blue curves around
+        it come from one short equation.
+      </p>
+
+      <h2>One equation for every line</h2>
+      <p>
+        To a first approximation the Earth's magnetic field is a dipole, the
+        field of a bar magnet. Each field line of a dipole follows
+      </p>
+      <p class="post__formula">r = L sin²θ</p>
+      <p>
+        where <em>r</em> is the distance from the centre of the Earth,
+        <em>θ</em> is the angle from the magnetic axis, and <em>L</em> is how
+        far the line reaches at the magnetic equator, counted in Earth radii.
+        A line with <em>L</em> = 3 leaves the surface, climbs to three Earth
+        radii above the equator and comes back down in the other hemisphere.
+      </p>
+
+      <h2>From the equation to a picture</h2>
+      <p>
+        The code picks four values of <em>L</em>, computes about seventy
+        points along each line, and repeats the line at several longitudes
+        around the axis. The magnetic axis is tilted by about ten degrees
+        from the rotation axis, as it is for the real Earth, which is why
+        the lines wobble as the globe turns. The orange dots are particles
+        sliding along the lines.
+      </p>
+
+      <h2>What the picture leaves out</h2>
+      <p>
+        The real field is not a perfect dipole. The solar wind squeezes it
+        on the day side and stretches it into a long tail on the night
+        side, and the field generated in the core has smaller-scale
+        structure that reference models such as the IGRF describe with
+        spherical harmonics. The dipole is the first term of that
+        description, and it is enough for a drawing.
+      </p>
+
+      <ul class="tags tags--links">
+        <li><a class="tag" href="../tags.html#tag-geomagnetism">Geomagnetism</a></li>
+        <li><a class="tag" href="../tags.html#tag-javascript">JavaScript</a></li>
+        <li><a class="tag" href="../tags.html#tag-visualisation">Visualisation</a></li>
+      </ul>
+
+      <p><a href="../posts.html">All posts</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>© 2026 Thiziri Amezza</p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/amezzathiziri">LinkedIn</a></li>
+        <li><a href="https://github.com/tamezza">GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0008-5694-4752">ORCID</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../content.js" defer></script>
+  <script src="../script.js" defer></script>
+</body>
+</html>

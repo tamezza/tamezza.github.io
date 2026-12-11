@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posts | Thiziri Amezza</title>
+  <meta name="description" content="Notes on what I learn and build.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="posts">
+
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- ========== NAVIGATION (the same block is repeated on every page) ========== -->
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="site-header__name" href="index.html">Thiziri Amezza</a>
+      <nav aria-label="Main">
+        <a href="posts.html" data-section="posts">Posts</a>
+        <a href="publications.html" data-section="publications">Publications</a>
+        <a href="books.html" data-section="books">Books</a>
+        <a href="projects.html" data-section="projects">Projects</a>
+        <a href="tags.html">Tags</a>
+        <a href="index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="page">
+    <div class="wrap">
+      <h1>Posts</h1>
+      <p class="page__intro">Notes on what I learn and build.</p>
+      <!-- This list is filled by script.js from content.js -->
+      <div id="list"></div>
+      <noscript><p>This list needs JavaScript.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>© 2026 Thiziri Amezza</p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/amezzathiziri">LinkedIn</a></li>
+        <li><a href="https://github.com/tamezza">GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0008-5694-4752">ORCID</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="content.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

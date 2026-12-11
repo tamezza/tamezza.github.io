@@ -4,54 +4,66 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thiziri Amezza</title>
-  <meta name="description" content="Thiziri Amezza, physicist (PhD) working in data, quantitative modelling and C++/Python development.">
+  <meta name="description" content="Thiziri Amezza, physicist (PhD). Posts, publications and projects on data, quantitative modelling, software and physics.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="home">
 
-  <a class="skip-link" href="#about">Skip to content</a>
+  <a class="skip-link" href="#content">Skip to content</a>
 
-  <!-- ========== NAVIGATION ========== -->
+  <!-- ========== NAVIGATION (the same block is repeated on every page) ========== -->
   <header class="site-header">
     <div class="wrap site-header__inner">
-      <a class="site-header__name" href="#home">Thiziri Amezza</a>
+      <a class="site-header__name" href="index.html">Thiziri Amezza</a>
       <nav aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#accomplishments">Accomplishments</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <a href="posts.html" data-section="posts">Posts</a>
+        <a href="publications.html" data-section="publications">Publications</a>
+        <a href="books.html" data-section="books">Books</a>
+        <a href="projects.html" data-section="projects">Projects</a>
+        <a href="tags.html">Tags</a>
+        <a href="index.html#about">About</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="content">
 
     <!-- ========== HOME ========== -->
-    <section id="home" class="hero">
+    <section class="hero">
       <div class="wrap hero__grid">
         <div>
           <h1>Thiziri Amezza</h1>
           <p class="hero__lead">
-            Physicist (PhD) working in data, quantitative modelling
-            and C++/Python development.
+            PhD in physics from the ATLAS experiment at CERN, with a
+            background in nuclear and subnuclear physics, geomagnetism
+            and space weather.
           </p>
           <p class="hero__text">
-            I turn large, noisy datasets into results that come with
+            I work in data, quantitative modelling and C++/Python
+            development: I turn large, noisy datasets into results with
             derived and quantified uncertainties, and I write the software
             that produces them.
           </p>
           <div class="hero__actions">
-            <a class="button" href="#projects">See projects</a>
-            <a class="button button--quiet" href="#contact">Get in touch</a>
+            <a class="button" href="posts.html">Read the posts</a>
+            <a class="button button--quiet" href="projects.html">See projects</a>
           </div>
         </div>
-        <!-- The 3D Earth is drawn here by script.js -->
+        <!-- The 3D Earth is drawn here by earth.js -->
         <div class="hero__figure" id="field-figure" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ========== LATEST ========== -->
+    <section class="section section--tinted">
+      <div class="wrap">
+        <h2>Latest</h2>
+        <!-- Filled by script.js with the newest posts and publications -->
+        <div id="latest"></div>
       </div>
     </section>
 
@@ -61,26 +73,24 @@
         <h2>About</h2>
         <div class="about__grid">
           <div class="prose">
-            <!-- Your photo: save it in the images folder as profile.jpg -->
+            <!-- Your photo: images/profile.jpg -->
             <img class="portrait" src="images/profile.jpg" alt="Portrait of Thiziri Amezza" width="160" height="160">
             <p>
-              I hold a PhD in particle physics, earned on the ATLAS experiment
-              at the Large Hadron Collider, where I searched for Higgs boson
-              pair production and calibrated the detector's response to
-              b-quark jets.
+              I am a physicist. For my PhD I searched for pairs of Higgs
+              bosons in data from the ATLAS experiment at CERN's Large
+              Hadron Collider, and calibrated how the detector measures
+              jets from b-quarks.
             </p>
             <p>
-              Before that I modelled the Earth's magnetic field from
-              observatory and satellite time series, and optimised the
-              integrated luminosity of the LHC during a research internship
-              at CERN.
+              Before particle physics I studied nuclear and subnuclear
+              physics and worked in geomagnetism and space weather:
+              modelling the Earth's magnetic field from ground observatories
+              and ESA Swarm satellite data, and contributing a candidate
+              model to the International Geomagnetic Reference Field.
             </p>
             <p>
-              Across these fields the work is the same: statistical modelling,
-              uncertainty derivation and quantification, and analysis code in
-              C++ and Python that runs reliably on large datasets. I now apply
-              it to data science, quantitative research and software
-              development.
+              This site is where I write about what I learn and build, in
+              data, quantitative modelling, software and physics.
             </p>
           </div>
 
@@ -94,191 +104,39 @@
               <dd>English, French, Italian, Arabic, Tamazight</dd>
             </div>
             <div>
-              <dt>Main tools</dt>
-              <dd>C++, Python, ROOT, SQL, Git, CMake</dd>
-            </div>
-            <div>
               <dt>Outside work</dt>
               <dd>Tennis, archery, athletics, chess</dd>
+            </div>
+            <div>
+              <dt>Find me on</dt>
+              <dd>
+                <a href="https://www.linkedin.com/in/amezzathiziri">LinkedIn</a>,
+                <a href="https://github.com/tamezza">GitHub</a>,
+                <a href="https://orcid.org/0009-0008-5694-4752">ORCID</a>
+              </dd>
             </div>
           </dl>
         </div>
       </div>
     </section>
 
-    <!-- ========== EXPERIENCE ========== -->
-    <section id="experience" class="section section--tinted">
-      <div class="wrap">
-        <h2>Experience</h2>
-
-        <ol class="timeline">
-          <li>
-            <p class="timeline__when">2023 – 2026</p>
-            <div>
-              <h3>Doctoral researcher, ATLAS experiment</h3>
-              <p class="timeline__where">LPNHE, Sorbonne Université, Paris, and CERN</p>
-              <p>
-                Search for Higgs boson pair production in the four b-quark
-                channel, in-situ calibration of large-radius b-jets, and
-                contributions to the upgrade of the ATLAS tracker (ITk).
-                Statistical analysis, uncertainty derivation and
-                quantification, C++ and Python frameworks.
-              </p>
-            </div>
-          </li>
-          <li>
-            <p class="timeline__when">2024 – 2026</p>
-            <div>
-              <h3>Teaching assistant</h3>
-              <p class="timeline__where">Sorbonne Université, Paris</p>
-              <p>
-                Undergraduate courses in programming (C) and in light and
-                imaging.
-              </p>
-            </div>
-          </li>
-          <li>
-            <p class="timeline__when">2023</p>
-            <div>
-              <h3>Research intern, accelerator beam physics</h3>
-              <p class="timeline__where">CERN, Geneva</p>
-              <p>
-                Master's thesis on optimising the integrated luminosity of
-                the LHC.
-              </p>
-            </div>
-          </li>
-          <li>
-            <p class="timeline__when">2019 – 2020</p>
-            <div>
-              <h3>Research intern, geomagnetism</h3>
-              <p class="timeline__where">INGV, Rome</p>
-              <p>
-                Modelling of ESA Swarm satellite time series with spherical
-                harmonics.
-              </p>
-            </div>
-          </li>
-          <li>
-            <p class="timeline__when">2016 – 2019</p>
-            <div>
-              <h3>Researcher and lecturer, geophysics</h3>
-              <p class="timeline__where">USTHB, Algiers</p>
-              <p>
-                Geomagnetic field modelling from observatory and satellite
-                data, and teaching of geophysical methods.
-              </p>
-            </div>
-          </li>
-        </ol>
-
-        <h3 class="subheading">Education</h3>
-        <ul class="plain-list">
-          <li><strong>PhD in particle physics</strong>, Sorbonne Université, 2026</li>
-          <li><strong>MSc in nuclear and subnuclear physics</strong>, Università di Bologna, 2023</li>
-          <li><strong>MSc in geophysics</strong>, USTHB, Algiers</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ========== ACCOMPLISHMENTS ========== -->
-    <section id="accomplishments" class="section">
-      <div class="wrap">
-        <h2>Accomplishments</h2>
-        <ul class="achievements">
-          <li>
-            <h3>Calibration results published by ATLAS</h3>
-            <p>
-              The in-situ b-jet calibration I developed was approved by the
-              collaboration as public results (JETM-2026-02).
-            </p>
-          </li>
-          <li>
-            <h3>Conference and workshop talks</h3>
-            <p>
-              Presented at BOOST 2026, and gave a plenary talk and chaired a
-              session at the ATLAS Hadronic Calibration Workshop 2026.
-            </p>
-          </li>
-          <li>
-            <h3>Candidate model for the IGRF</h3>
-            <p>
-              Contributed a candidate model to the International Geomagnetic
-              Reference Field (IGRF-14), with two publications in
-              <em>Earth, Planets and Space</em>.
-            </p>
-          </li>
-          <li>
-            <h3>IAEA fellowship</h3>
-            <p>
-              Alumna of the IAEA Marie Skłodowska-Curie Fellowship Programme.
-            </p>
-          </li>
-          <li>
-            <h3>Advanced training</h3>
-            <p>
-              Sustainable Scientific Software School (2026) and IN2P3 School
-              of Statistics (2024).
-            </p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ========== PROJECTS ========== -->
-    <section id="projects" class="section section--tinted">
-      <div class="wrap">
-        <h2>Projects</h2>
-        <p class="section__intro">
-          Filter by field, or select a tag on any project to see related work.
-        </p>
-
-        <div class="filters" role="group" aria-label="Filter projects by field">
-          <button type="button" class="filter" data-category="all" aria-pressed="true">All</button>
-          <button type="button" class="filter filter--quant" data-category="quant" aria-pressed="false">Quant</button>
-          <button type="button" class="filter filter--data" data-category="data" aria-pressed="false">Data</button>
-          <button type="button" class="filter filter--dev" data-category="dev" aria-pressed="false">Dev</button>
-        </div>
-
-        <p class="filter-status" id="filter-status" aria-live="polite"></p>
-
-        <!-- Project cards are generated by script.js from the list at the top of that file -->
-        <div class="project-grid" id="project-grid"></div>
-
-        <noscript>
-          <p>The project list needs JavaScript. You can also browse everything on
-          <a href="https://github.com/tamezza">GitHub</a>.</p>
-        </noscript>
-      </div>
-    </section>
-
-    <!-- ========== CONTACT ========== -->
-    <section id="contact" class="section">
-      <div class="wrap">
-        <h2>Contact</h2>
-        <p class="section__intro">
-          I am open to full-time roles and freelance work in data, quantitative
-          research and software development.
-        </p>
-        <ul class="contact-list">
-          <li><a href="https://www.linkedin.com/in/amezzathiziri">LinkedIn</a></li>
-          <li><a href="https://github.com/tamezza">GitHub</a></li>
-          <li><a href="https://www.malt.fr/profile/thiziriamezza">Malt</a></li>
-          <li><a href="https://orcid.org/0009-0008-5694-4752">ORCID</a></li>
-        </ul>
-      </div>
-    </section>
-
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
+    <div class="wrap site-footer__inner">
       <p>© 2026 Thiziri Amezza</p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/amezzathiziri">LinkedIn</a></li>
+        <li><a href="https://github.com/tamezza">GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0008-5694-4752">ORCID</a></li>
+      </ul>
     </div>
   </footer>
 
-  <!-- three.js draws the 3D Earth; script.js is your own code -->
+  <!-- three.js draws the 3D Earth -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="earth.js" defer></script>
+  <script src="content.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>
