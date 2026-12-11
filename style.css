@@ -213,7 +213,17 @@ a:hover {
   color: var(--accent);
 }
 
-/* Field-line drawing */
+/* 3D Earth (and the flat drawing used as a fallback) */
+.hero__figure {
+  aspect-ratio: 4 / 3;
+}
+
+.hero__figure canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .hero__figure svg {
   display: block;
   width: 100%;
@@ -286,6 +296,16 @@ a:hover {
 
 .prose p {
   max-width: 62ch;
+}
+
+.portrait {
+  display: block;
+  width: 10rem;
+  height: 10rem;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  margin-bottom: 1.5rem;
 }
 
 .facts {
@@ -536,7 +556,8 @@ a:hover {
   }
 
   .hero__figure {
-    max-width: 18rem;
+    width: 100%;
+    max-width: 24rem;
     margin: 0 auto;
   }
 
