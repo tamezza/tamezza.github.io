@@ -25,8 +25,24 @@ const posts = [
   },
 ];
 
-/* ---------- PUBLICATIONS ---------- */
+/* ---------- PUBLICATIONS ----------
+   This is your own selection, shown under "Selected work".
+   The full record below it comes from ORCID automatically.
+   image:  optional picture (a plot), saved in images/plots/
+   credit: optional line shown under the picture             */
+const orcidId = "0009-0008-5694-4752";
+
 const publications = [
+  {
+    title: "In-situ calibration of large-radius b-jets with Z(bb)+photon and Z(bb)+jets events",
+    kind: "ATLAS public plots",
+    venue: "JETM-2026-02",
+    year: 2026,
+    url: "https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PLOTS/JETM-2026-02/",
+    image: "",
+    credit: "ATLAS Collaboration, CC BY 4.0",
+    tags: ["Particle physics", "ATLAS", "Calibration", "Uncertainties"],
+  },
   {
     title:
       "Study of di-Higgs production for new physics and upgrade of the tracker of the ATLAS experiment for the high-luminosity phase of the LHC",

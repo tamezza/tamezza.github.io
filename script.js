@@ -78,6 +78,16 @@ function entryRow(item, type) {
   if (type === "publications") {
     body.appendChild(element("p", "entry__meta", item.kind + ", " + item.venue));
   }
+  if (item.image) {
+    const figure = element("figure", "entry__figure");
+    const picture = element("img");
+    picture.src = root + item.image;
+    picture.alt = "Plot from " + item.title;
+    picture.loading = "lazy";
+    figure.appendChild(picture);
+    if (item.credit) figure.appendChild(element("figcaption", "", item.credit));
+    body.appendChild(figure);
+  }
   const text = item.summary || item.note;
   if (text) body.appendChild(element("p", "entry__text", text));
   if (item.tags && item.tags.length) body.appendChild(tagList(item.tags));
@@ -102,6 +112,74 @@ const list = document.getElementById("list");
 if (page === "posts") fillList(list, posts, "posts", "No posts yet.");
 if (page === "publications") fillList(list, publications, "publications", "No publications yet.");
 if (page === "books") fillList(list, books, "books", "No books yet.");
+
+/* ---------- publications: full record, read live from ORCID ---------- */
+if (page === "publications") {
+  const holder = document.getElementById("orcid-list");
+
+  fetch("https://pub.orcid.org/v3.0/" + orcidId + "/works", {
+    headers: { Accept: "application/json" },
+  })
+    .then(function (response) {
+      if (!response.ok) throw new Error("ORCID answered " + response.status);
+      return response.json();
+    })
+    .then(function (data) {
+      // ORCID groups duplicates of the same work; keep the first of each group
+      const works = (data.group || []).map(function (group) {
+        const summary = group["work-summary"][0];
+        const ids = (group["external-ids"] && group["external-ids"]["external-id"]) || [];
+        const doi = ids.find(function (id) {
+          return id["external-id-type"] === "doi";
+        });
+        const date = summary["publication-date"];
+        return {
+          title: summary.title.title.value,
+          year: date && date.year ? Number(date.year.value) : 0,
+          venue: summary["journal-title"] ? summary["journal-title"].value : "",
+          url: doi
+            ? "https://doi.org/" + doi["external-id-value"]
+            : summary.url
+            ? summary.url.value
+            : "",
+        };
+      });
+
+      works.sort(function (a, b) {
+        return b.year - a.year;
+      });
+
+      holder.textContent = "";
+      if (works.length === 0) {
+        holder.appendChild(element("p", "empty", "No works are listed on ORCID yet."));
+        return;
+      }
+
+      const rows = element("ol", "record");
+      works.forEach(function (work) {
+        const row = element("li");
+        row.appendChild(element("span", "record__year", work.year ? String(work.year) : ""));
+        const text = element("span");
+        if (work.url) {
+          const link = element("a", "", work.title);
+          link.href = work.url;
+          text.appendChild(link);
+        } else {
+          text.appendChild(document.createTextNode(work.title));
+        }
+        if (work.venue) text.appendChild(element("span", "record__venue", ", " + work.venue));
+        row.appendChild(text);
+        rows.appendChild(row);
+      });
+      holder.appendChild(rows);
+    })
+    .catch(function () {
+      holder.textContent = "";
+      holder.appendChild(
+        element("p", "empty", "The list couldn't be loaded from ORCID. Use the link below to see it.")
+      );
+    });
+}
 
 /* ---------- home: the newest posts ---------- */
 if (page === "home") {
