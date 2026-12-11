@@ -1,0 +1,565 @@
+/* =========================================================
+   1. VARIABLES  (change colours and fonts here, once)
+   ========================================================= */
+:root {
+  --paper:   #f2f5f7;   /* page background */
+  --surface: #ffffff;   /* cards and tinted-section contrast */
+  --ink:     #15202b;   /* main text */
+  --muted:   #55626f;   /* secondary text */
+  --line:    #d5dde4;   /* borders */
+  --accent:  #1f3a93;   /* links and buttons */
+
+  /* one colour per project field */
+  --quant: #a15c00;
+  --data:  #0b6e69;
+  --dev:   #5b3fd6;
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem; /* so the sticky menu doesn't cover headings */
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 20;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* =========================================================
+   3. NAVIGATION
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 3.75rem;
+}
+
+.site-header__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+}
+
+.site-header nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 0.25rem 0;
+}
+
+.site-header nav a:hover {
+  color: var(--ink);
+}
+
+/* =========================================================
+   4. HOME (hero)
+   ========================================================= */
+.hero {
+  padding: 5rem 0 4rem;
+  overflow: hidden;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  margin-bottom: 1.5rem;
+}
+
+.hero__lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.3;
+  max-width: 28ch;
+}
+
+.hero__text {
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-block;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+
+.button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.button--quiet {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button--quiet:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+/* Field-line drawing */
+.hero__figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.field-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-line 1.8s ease-out forwards;
+}
+
+.field-core {
+  fill: var(--ink);
+}
+
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* =========================================================
+   5. SECTIONS (shared)
+   ========================================================= */
+.section {
+  padding: 4.5rem 0;
+}
+
+.section--tinted {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section__intro {
+  color: var(--muted);
+  max-width: 60ch;
+  margin-bottom: 1.75rem;
+}
+
+.subheading {
+  margin: 3rem 0 1rem;
+}
+
+.plain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.plain-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* =========================================================
+   6. ABOUT
+   ========================================================= */
+.about__grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 3rem;
+}
+
+.prose p {
+  max-width: 62ch;
+}
+
+.facts {
+  margin: 0;
+}
+
+.facts div {
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* =========================================================
+   7. EXPERIENCE (timeline)
+   ========================================================= */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.timeline__when {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0;
+}
+
+.timeline__where {
+  color: var(--muted);
+  margin: 0.125rem 0 0.5rem;
+}
+
+.timeline li p:last-child {
+  margin-bottom: 0;
+  max-width: 62ch;
+}
+
+/* =========================================================
+   8. ACCOMPLISHMENTS
+   ========================================================= */
+.achievements {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 3rem;
+}
+
+.achievements li {
+  padding: 1.25rem 0;
+  border-top: 2px solid var(--ink);
+}
+
+.achievements h3 {
+  margin-bottom: 0.375rem;
+}
+
+.achievements p {
+  color: var(--muted);
+  margin: 0;
+}
+
+/* =========================================================
+   9. PROJECTS (filters, cards, tags)
+   ========================================================= */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter {
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 0.4rem 1.1rem;
+  cursor: pointer;
+}
+
+.filter:hover {
+  border-color: var(--ink);
+}
+
+.filter[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.filter--quant[aria-pressed="true"] { background: var(--quant); border-color: var(--quant); }
+.filter--data[aria-pressed="true"]  { background: var(--data);  border-color: var(--data); }
+.filter--dev[aria-pressed="true"]   { background: var(--dev);   border-color: var(--dev); }
+
+.filter-status {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  min-height: 1.6em;
+  margin: 1rem 0;
+}
+
+.filter-status button {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--ink);
+  border-radius: 6px;
+  padding: 1.25rem 1.25rem 1rem;
+}
+
+/* the top bar shows the project's main field */
+.project--quant { border-top-color: var(--quant); }
+.project--data  { border-top-color: var(--data); }
+.project--dev   { border-top-color: var(--dev); }
+
+.project__fields {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0 0 0.375rem;
+}
+
+.project__fields .is-quant { color: var(--quant); }
+.project__fields .is-data  { color: var(--data); }
+.project__fields .is-dev   { color: var(--dev); }
+
+.project h3 {
+  margin-bottom: 0.5rem;
+}
+
+.project__summary {
+  color: var(--muted);
+  flex-grow: 1;
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.tag {
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.15rem 0.55rem;
+  cursor: pointer;
+}
+
+.tag:hover {
+  border-color: var(--ink);
+}
+
+.tag[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.project__link {
+  font-weight: 600;
+  align-self: flex-start;
+}
+
+/* =========================================================
+   10. CONTACT AND FOOTER
+   ========================================================= */
+.contact-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* =========================================================
+   11. SMALL SCREENS
+   ========================================================= */
+@media (max-width: 760px) {
+  .hero {
+    padding: 3rem 0 2.5rem;
+  }
+
+  .hero__grid,
+  .about__grid,
+  .achievements,
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__figure {
+    max-width: 18rem;
+    margin: 0 auto;
+  }
+
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .section {
+    padding: 3rem 0;
+  }
+}
+
+/* =========================================================
+   12. REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .field-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
